@@ -6,6 +6,7 @@ from app import (
     count_status,
     load_config,
     load_tickets,
+    main,
 )
 
 
@@ -87,3 +88,37 @@ def test_load_tickets_reads_csv(tmp_path):
         {"id": "T-201", "status": "open", "priority": "high"},
         {"id": "T-202", "status": "closed", "priority": "low"},
     ]
+
+
+def test_main_prints_summary(tmp_path, monkeypatch, capsys):
+    config_file = tmp_path / "config.json"
+    data_file = tmp_path / "tickets.csv"
+
+    config_file.write_text(
+        """{
+    "report_title": "Support Report",
+    "data_file": "tickets.csv",
+    "open_status": "open",
+    "high_priority": "high"
+}""",
+        encoding="utf-8",
+    )
+
+    data_file.write_text(
+        "id,status,priority\nT-301,open,high\nT-302,closed,low\nT-303,open,medium\n",
+        encoding="utf-8",
+    )
+
+    monkeypatch.chdir(tmp_path)
+
+    main()
+
+    captured = capsys.readouterr()
+
+    assert captured.out == (
+        "Support Report\n"
+        "--------------\n"
+        "Total tickets: 3\n"
+        "Open tickets: 2\n"
+        "High-priority tickets: 1\n"
+    )

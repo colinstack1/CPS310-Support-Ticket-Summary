@@ -1,0 +1,27 @@
+unformatted: File would be reformatted
+  --> app.py:32:1
+   |
+31 |
+   -
+   -
+32 | def count_status(tickets, status):
+33 |     """Count tickets that match the requested status."""
+   -     return sum(
+   -         1
+   -         for ticket in tickets
+   -         if ticket["status"].lower() == status.lower()
+   -     )
+   -
+   -
+34 +     return sum(1 for ticket in tickets if ticket["status"].lower() == status.lower())
+35 |
+--------------------------------------------------------------------------------
+39 |     return sum(
+   -         1
+   -         for ticket in tickets
+   -         if ticket["priority"].lower() == priority.lower()
+40 +         1 for ticket in tickets if ticket["priority"].lower() == priority.lower()
+41 |     )
+   |
+
+1 file would be reformatted, 1 file already formatted

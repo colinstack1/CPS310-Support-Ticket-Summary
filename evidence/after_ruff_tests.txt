@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.3, pytest-8.3.5, pluggy-1.7.0 -- /Users/colinstack/Desktop/Fall 2026/CPS310/cps310-support-ticket-summary/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/colinstack/Desktop/Fall 2026/CPS310/cps310-support-ticket-summary
+collecting ... collected 6 items
+
+test_app.py::test_count_status_counts_matching_status PASSED             [ 16%]
+test_app.py::test_count_status_is_case_insensitive PASSED                [ 33%]
+test_app.py::test_count_priority_counts_matching_priority PASSED         [ 50%]
+test_app.py::test_build_summary_reports_totals PASSED                    [ 66%]
+test_app.py::test_load_config_reads_json PASSED                          [ 83%]
+test_app.py::test_load_tickets_reads_csv PASSED                          [100%]
+
+============================== 6 passed in 0.02s ===============================
